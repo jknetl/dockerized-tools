@@ -6,6 +6,21 @@ Guide for upgrading a MikroTik router from RouterOS **v6.49.x** to the latest **
 
 ---
 
+## Connecting to the Terminal
+
+All RouterOS management interfaces (WebFig, SSH, WinBox, and the built-in Terminal) use the **same username and password** (managed under **System → Users**).
+
+1. **WebFig built-in Terminal (no extra tools):** Click **Terminal** in the top-right bar of WebFig (next to **Quick Set** and **WebFig**).
+2. **SSH from your computer:**
+   ```bash
+   ssh admin@<router-ip>
+   ```
+   *(Replace `<router-ip>` with your router's IP, e.g. `192.168.88.1`, and `admin` with your username. SSH is enabled by default under **IP → Services**. You can also add SSH public keys under **System → Users → SSH Keys**.)*
+3. **WinBox:** Connect by IP or **MAC address** (useful if IP networking breaks), then click **New Terminal** in the left menu.
+4. **Serial console / MAC-Telnet** *(fallback if IP/SSH isn't reachable)*: Use a serial console cable (on models with a console port) or `mactelnet` on Linux / WinBox MAC connection.
+
+---
+
 ## 1. Check Hardware Resources (RAM & Storage)
 
 RouterOS v7 requires **at least 64 MB of RAM** (and be cautious on older 16 MB flash devices with tight free space).
