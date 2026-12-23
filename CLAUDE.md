@@ -22,7 +22,7 @@ docker compose logs -f <service>
 ## How the `avo/` stacks fit together
 
 - **Shared `ingress` network:** nginx-proxy-manager (`avo/nginx-proxy-manager`) is the only stack publishing 80/443, bound to the host IP `192.168.2.9`. Every web app joins the external `ingress` network, and NPM reaches it there by container/service name. Some stacks use `ingress` as their default network and others add it next to a private `default` network, so only the frontend service is exposed. The `ingress` network must exist before these stacks start.
-- **Don't publish ports for proxied apps:** apps behind NPM should not publish host ports. A recent security fix removed published ports from nextcloud and wordpress-penta for this reason. Ports are published only where NPM can't proxy the traffic (gitea SSH `2222`, unifi device ports, couchdb, portainer).
+- **Don't publish ports for proxied apps:** apps behind NPM should not publish host ports. Recent security fixes removed published ports from nextcloud, wordpress-penta, and couchdb for this reason. Ports are published only where NPM can't proxy the traffic (gitea SSH `2222`, unifi device ports, portainer).
 - **Persistent data:** data is bind-mounted under `/home/docker/<service>`, usually through a `$STORAGE_DIR` variable set in the stack's `.env`. Some services need the host directories owned by a specific UID (see the per-stack READMEs, e.g. gitea, wordpress-penta).
 
 ## Config and secrets convention
