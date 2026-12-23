@@ -1,18 +1,28 @@
-version: '3'
 services:
   couchdb:
     image: couchdb:3.5
-    ports:
-      - "5984:5984"
-    environment:
-      - COUCHDB_USER=admin
+    container_name: couchdb
+    user: "5984:5984"
+    restart: unless-stopped
+    mem_limit: 1g
+    cpus: 1.0
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - NET_RAW
     env_file:
       - .env
       - .env.secrets
     volumes:
-        - $STORAGE_DIR:/opt/couchdb/data
-        - ./local.ini:/opt/couchdb/etc/local.ini
-    restart: unless-stopped
+      - ${STORAGE_DIR}:/opt/couchdb/data
+      - ./local.ini:/opt/couchdb/etc/local.d/10-livesync.ini:ro
+    healthcheck:
+      test: ["CMD-SHELL", 'curl -fsS -u "$$COUCHDB_USER:$$COUCHDB_PASSWORD" http://127.0.0.1:5984/_up']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
 networks:
   default:
     external: true
