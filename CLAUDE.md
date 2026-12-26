@@ -39,4 +39,4 @@ Most commits bump an image tag. Pin explicit versions rather than `latest`. Comm
 
 ## Known stale docs
 
-`avo/wordpress-penta/README.md` is outdated: it mentions WordPress 6.9, port 8080 and `MYSQL_*` variables. The compose file pins `wordpress:7.1.3-php8.3-apache`, publishes no ports, and uses `MARIADB_*` variables split across `.env` / `.env.secrets`.
+`avo/wordpress-penta/README.md` is outdated: it mentions WordPress 6.9, port 8080 and `MYSQL_*` variables. The compose file pins `wordpress:7.2.0-php8.3-apache`, publishes no ports, and uses `MARIADB_*` variables split across `.env` / `.env.secrets`.

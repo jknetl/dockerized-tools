@@ -7,7 +7,7 @@ Single-node Apache CouchDB 3.x configured as the backend for **Obsidian Self-hos
 
 ## Architecture
 
-- **Container:** `couchdb` (`couchdb:3.5`) on the shared external `ingress` network.
+- **Container:** `couchdb` (`couchdb:3.5.4`) on the shared external `ingress` network.
 - **No published host ports:** CouchDB is reachable only via `http://couchdb:5984` over `ingress` (through `nginx-proxy-manager`). Verify with `ss -ltnp | grep 5984` returning nothing.
 - **Read-only config:** `./local.ini` is bind-mounted read-only at `/opt/couchdb/etc/local.d/10-livesync.ini:ro` (before `docker.ini` so CouchDB hashes `[admins]` and writes runtime state to `docker.ini` without mutating the git-tracked file).
 - **Hardening & limits:** runs as non-root `5984:5984` with `no-new-privileges:true`, `NET_RAW` dropped, `mem_limit: 1g`, `cpus: 1.0`, healthcheck on `/_up`.

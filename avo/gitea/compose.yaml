@@ -3,7 +3,7 @@ version: "2"
 
 services:
   server:
-    image: gitea/gitea:28.2.0
+    image: gitea/gitea:28.5.0
     restart: always
     mem_limit: 2g
     cpus: 2.0
@@ -31,7 +31,7 @@ services:
       - default
       - ingress
   db:
-    image: mysql:9.5.0
+    image: mysql:9.7.4.1
     restart: always
     mem_limit: 1g
     cpus: 1.0

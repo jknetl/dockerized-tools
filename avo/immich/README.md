@@ -30,6 +30,7 @@ Next to Nextcloud (`/home/docker/nextcloud`), everything lives in `STORAGE_DIR=/
 ```
 /home/docker/immich/
 ├── library/      # originals, thumbnails, encoded video, automatic DB dumps (library/backups)
+├── cache/        # ephemeral server cache (re-downloadable, e.g. reverse geocoding data)
 ├── postgres/     # database files - must stay on local disk (network shares unsupported)
 ├── model-cache/  # downloaded ML models (re-downloadable)
 └── redis/        # job queue state (disposable)
@@ -41,7 +42,7 @@ All directories must be owned by `IMMICH_UID:IMMICH_GID`.
 
 1. Create storage directories:
    ```sh
-   sudo mkdir -p /home/docker/immich/{library,postgres,model-cache,redis}
+   sudo mkdir -p /home/docker/immich/{library,cache,postgres,model-cache,redis}
    sudo chown -R 1000:1000 /home/docker/immich
    sudo chmod 750 /home/docker/immich
    ```
